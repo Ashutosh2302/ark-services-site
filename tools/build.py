@@ -353,12 +353,26 @@ def marquee():
     words = ''.join(f'<span class="mq-logo"><img src="assets/img/clients/{c[2]}.png" alt="{c[1]}"></span>' if c[2] else f'<span class="logo-word">{c[0]}</span>' for c in CLIENTS)
     return f'<div class="marquee"><div class="marquee-track">{words}{words}</div></div>'
 
+# Home hero: rotating photos of the work, each with a slow zoom
+HERO_SLIDES = [
+    ('drone', 'Drone (UAV) Surveys', 'Survey drone in flight over forest', 'right'),
+    ('surveyor_tripod', 'DGPS / GNSS Control', 'GNSS receiver on a tripod in an open field', 'flip'),
+    ('river', 'Hydrographic &amp; Bathymetric Surveys', 'Aerial view of a winding river', ''),
+    ('crane_tripod', 'Construction &amp; Structural Surveys', 'Survey instrument on a tripod beside a construction crane', 'flip'),
+]
+def hero_slides():
+    figs, tags = [], []
+    for i, (k, label, alt, cls) in enumerate(HERO_SLIDES):
+        figs.append(f'<figure class="hs {cls}" style="--i:{i}">{img(k, alt, 2000, eager=(i == 0))}</figure>')
+        tags.append(f'<span class="hs" style="--i:{i}"><i class="hs-dot"></i>{label}</span>')
+    return '\n    '.join(figs) + '</div>\n  <div class="hero-tags" aria-hidden="true">' + ''.join(tags)
+
 # ---------------------------------------------------------------- pages
 def index():
     return head('ARK Services Pvt. Ltd. | Survey, Mapping & Geospatial Solutions',
                 'ARK Services Pvt. Ltd. provides accurate land surveying, DGPS, drone, LiDAR, GPR, bathymetry, GIS and remote sensing services for infrastructure projects across India and abroad.') + header() + f'''
 <section class="hero">
-  <div class="hero-bg">{img("hero", "Surveyor using a GNSS rover on a construction site", 2000, eager=True)}</div>
+  <div class="hero-bg">{hero_slides()}</div>
   <div class="container">
     <div class="hero-content reveal">
       <div class="eyebrow">Survey · Mapping · Geospatial</div>
