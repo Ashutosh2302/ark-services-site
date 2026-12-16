@@ -51,7 +51,7 @@ p { margin: 0 0 1em; }
 .site-header.scrolled { box-shadow: 0 10px 30px -20px rgba(11,31,58,.4); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; position: relative; }
 .brand { display: flex; align-items: center; gap: .8rem; }
-.brand-mark { width: 52px; height: 52px; flex: none; display: grid; place-items: center; background: #fff; border: 1.5px solid #d6dbe1; border-radius: 12px; padding: 5px; }
+.brand-mark { width: 47px; height: 52px; flex: none; display: block; }
 .brand-mark img { width: 100%; height: 100%; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
 .brand-text strong { font-family: var(--display); font-size: 1.28rem; font-weight: 800; color: var(--navy); letter-spacing: .01em; }

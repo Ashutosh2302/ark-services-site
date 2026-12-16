@@ -213,7 +213,7 @@ NAV = [
 ]
 
 LOGO_MARK = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'img', 'ark-mark.svg')).read()
-BRAND = '<a href="index.html" class="brand" aria-label="ARK Services Private Limited home"><span class="brand-mark"><img src="assets/img/ark-mark.svg" alt="" width="44" height="44"></span><span class="brand-text"><strong>ARK SERVICES</strong><span>Private Limited</span></span></a>'
+BRAND = '<a href="index.html" class="brand" aria-label="ARK Services Private Limited home"><span class="brand-mark"><img src="assets/img/ark-mark.svg?v=3" alt="ARK logo" width="47" height="52"></span><span class="brand-text"><strong>ARK SERVICES</strong><span>Private Limited</span></span></a>'
 
 # ---------------------------------------------------------------- layout
 def head(title, desc):
@@ -229,7 +229,7 @@ def head(title, desc):
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="{src('hero', 1200)}">
-<link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -642,7 +642,10 @@ if __name__ == '__main__':
     for name, fn in PAGES.items():
         with open(os.path.join(OUT, name), 'w') as f:
             f.write(fn())
-    inner = LOGO_MARK.split('>', 1)[1].rsplit('</svg>', 1)[0]
+    # Favicon: the logo on a square canvas
+    vb = LOGO_MARK.split('viewBox="', 1)[1].split('"', 1)[0].split()
+    x, y, w, h = map(float, vb); side = max(w, h)
+    fav = LOGO_MARK.replace('viewBox="%s"' % ' '.join(vb), 'viewBox="%.2f %.2f %.2f %.2f"' % (x - (side - w) / 2, y - (side - h) / 2, side, side))
     with open(os.path.join(OUT, 'assets/img/favicon.svg'), 'w') as f:
-        f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 400 400"><rect x="-40" y="-40" width="400" height="400" rx="80" fill="#fff"/><g fill="#D92526">' + inner + '</g></svg>')
+        f.write(fav)
     print('built', ', '.join(PAGES))
