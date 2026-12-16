@@ -382,7 +382,7 @@ def index():
     <div class="stat"><div class="s-ic">{ic("award")}</div><div><b><span data-count="{YRS}" data-years>{YRS}</span>+</b><small>Years of experience</small></div></div>
     <div class="stat"><div class="s-ic">{ic("map")}</div><div><b><span data-count="1500">1,500</span>+</b><small>Projects completed</small></div></div>
     <div class="stat"><div class="s-ic">{ic("users")}</div><div><b><span data-count="500">500</span>+</b><small>Happy clients</small></div></div>
-    <div class="stat"><div class="s-ic">{ic("shield")}</div><div><b><span data-count="10">10</span>+</b><small>Empanelled with authorities</small></div></div>
+    <div class="stat"><div class="s-ic">{ic("shield")}</div><div><b><span data-count="10">10</span>+</b><small>Empanelments</small></div></div>
   </div>
 </div></section>
 
